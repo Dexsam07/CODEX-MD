@@ -47,7 +47,7 @@ The `SESSION_ID` value may be empty when using QR or pairing mode. When a value 
 
 Use the session dashboard for QR-code and phone-number pairing:
 
-[Open CODEX MD session dashboard](https://shyam-session.zone.id/)
+[Open CODEX MD session dashboard](https://dex-shyam.up.railway.app/session)
 
 The dashboard is a separate web service. It is not the bot runtime itself, and its session generator must produce a token compatible with the `DEX~` format enforced by this repository.
 
@@ -173,7 +173,7 @@ Never publish `config.env`, a real `SESSION_ID`, API keys, cookies, or owner pho
 
 - GitHub: [Dexsam07/CODEX-MD](https://github.com/Dexsam07/CODEX-MD)
 - Default branch: `master`
-- Session dashboard: [shyam-session.zone.id](https://shyam-session.zone.id/)
+- Session dashboard: [dex-shyam.up.railway.app](https://dex-shyam.up.railway.app/session)
 
 ## Credits
 
