@@ -1,8 +1,8 @@
-# Nexvani
+# CODEX MD
 
 A feature-rich, multi-session WhatsApp bot with a plugin system, group moderation, media utilities, localized responses, and an optional HTTP API.
 
-> **Brand:** Nexvani  
+> **Brand:** CODEX MD  
 > **Session format:** configured non-empty session IDs must start with `DEX~`  
 > **Footer:** Made by dex with ❣
 
@@ -23,8 +23,8 @@ Use **Node.js 20 or newer**, Git, FFmpeg, and Yarn. A valid WhatsApp session ID 
 ## Quick start
 
 ```bash
-git clone https://github.com/Dexsam07/Nexvani.git Nexvani
-cd Nexvani
+git clone https://github.com/Dexsam07/CODEX-MD.git CODEX-MD
+cd CODEX-MD
 yarn install
 ```
 
@@ -47,7 +47,7 @@ The `SESSION_ID` value may be empty when using QR or pairing mode. When a value 
 
 Use the session dashboard for QR-code and phone-number pairing:
 
-[Open Nexvani session dashboard](https://shyam-session.zone.id/)
+[Open CODEX MD session dashboard](https://shyam-session.zone.id/)
 
 The dashboard is a separate web service. It is not the bot runtime itself, and its session generator must produce a token compatible with the `DEX~` format enforced by this repository.
 
@@ -62,14 +62,14 @@ yarn start
 Run with PM2:
 
 ```bash
-pm2 start . --name Nexvani --attach --time
+pm2 start . --name CODEX-MD --attach --time
 pm2 save
 ```
 
 Stop the process with:
 
 ```bash
-pm2 stop Nexvani
+pm2 stop CODEX-MD
 ```
 
 ## Configuration
@@ -146,18 +146,18 @@ Install Node.js 20 or newer, then install Yarn and PM2:
 sudo npm install -g yarn pm2
 ```
 
-Clone and install Nexvani:
+Clone and install CODEX MD:
 
 ```bash
-git clone https://github.com/Dexsam07/Nexvani.git Nexvani
-cd Nexvani
+git clone https://github.com/Dexsam07/CODEX-MD.git CODEX-MD
+cd CODEX-MD
 yarn install
 ```
 
 Create `config.env`, set a valid `DEX~...` session ID and the required environment variables, then start the process:
 
 ```bash
-pm2 start . --name Nexvani --time
+pm2 start . --name CODEX-MD --time
 pm2 save
 ```
 
@@ -171,12 +171,12 @@ Never publish `config.env`, a real `SESSION_ID`, API keys, cookies, or owner pho
 
 ## Repository
 
-- GitHub: [Dexsam07/Nexvani](https://github.com/Dexsam07/Nexvani)
+- GitHub: [Dexsam07/CODEX-MD](https://github.com/Dexsam07/CODEX-MD)
 - Default branch: `master`
 - Session dashboard: [shyam-session.zone.id](https://shyam-session.zone.id/)
 
 ## Credits
 
-Nexvani includes community libraries and ideas from the WhatsApp bot ecosystem, including WhatsAsena and Baileys. See `package.json` and the source headers for dependency details.
+CODEX MD includes community libraries and ideas from the WhatsApp bot ecosystem, including WhatsAsena and Baileys. See `package.json` and the source headers for dependency details.
 
 **Made by dex with ❣**
