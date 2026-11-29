@@ -1,0 +1,68 @@
+{
+  "pluginUrls": [
+    {
+      "name": "sudo",
+      "url": "https://gist.github.com/lyfe00011/c9b86f8327ca781160fbad2f4d0fbd66"
+    },
+    {
+      "name": "caption",
+      "url": "https://gist.github.com/lyfe00011/2ae359efa147d295dca8c1d53f88d947"
+    },
+    {
+      "name": "play",
+      "url": "https://gist.github.com/lyfe00011/56dbb82d05ebcd3ea614274e3996b29d"
+    },
+    {
+      "name": "mforward",
+      "url": "https://gist.github.com/lyfe00011/fab96035b4aac2fe351ba4ab3cc09125"
+    },
+    {
+      "name": "ephoto",
+      "url": "https://gist.github.com/lyfe00011/1d0d66838989a400c710c1ff19479c09"
+    },
+    {
+      "name": "jean",
+      "url": "https://gist.github.com/lyfe00011/04b7af2187c54b5971f7d9b402296585"
+    },
+    {
+      "name": "time",
+      "url": "https://gist.github.com/lyfe00011/470c297040daef2c7453ba4807f60e1b"
+    },
+    {
+      "name": "ig",
+      "url": "https://gist.github.com/lyfe00011/404b6ef1a4a4ab0ac14b58845213680a"
+    },
+    {
+      "name": "calc",
+      "url": "https://gist.github.com/lyfe00011/785d82a51a852f33836ae62b96bc2418"
+    },
+    {
+      "name": "emix",
+      "url": "https://gist.github.com/lyfe00011/03fc0de72c912bb0784cd225e0b20490"
+    },
+    {
+      "name": "doc",
+      "url": "https://gist.github.com/lyfe00011/a8f926710a28706679158887649ea145"
+    },
+    {
+      "name": "find",
+      "url": "https://gist.github.com/lyfe00011/53c8dcc141fbff006ae6e216788ee290"
+    },
+    {
+      "name": "tg",
+      "url": "https://gist.github.com/lyfe00011/bbc11d7fc528e323864e3edb22b5d444"
+    },
+    {
+      "name": "emoji",
+      "url": "https://gist.github.com/lyfe00011/368c1a135d3cb863a751aecdcce1a378"
+    },
+    {
+      "name": "audio",
+      "url": "https://gist.github.com/lyfe00011/f14e2c4738966288e66288dae7a84a7c"
+    },
+    {
+      "name": "upscale",
+      "url": "https://gist.github.com/lyfe00011/3f2e42d03687b512d5bed9e825f6e4d7"
+    }
+  ]
+}
