@@ -970,7 +970,7 @@
     "gauth": {
       "desc": "管理 Google 身份验证（验证、导入、登出、状态）。YouTube 可选，高级功能必需。",
       "usage": "*Google 授权命令：*\n\n- `.gauth auth` — 开始身份验证流程。\n- `.gauth code <url_or_code>` — 验证授权码。\n- `.gauth import` — 导入 `credentials.json`（回复文件）。\n- `.gauth status` — 检查当前身份验证状态。\n- `.gauth logout` — 清除此会话的凭据和令牌。\n\n*注意：* Google 授权对一般 YouTube 功能可选，但年龄限制视频和 Google Drive/日历/任务集成必需。",
-      "prompt": "*Google 身份验证设置指南：*\n\n1. *创建项目：* 访问 https://console.cloud.google.com/，点击『选择项目『>『新建项目『，命名为『Levanter『后点击『创建『。\n2. *启用 API：* 进入『API 和服务『>『库『，搜索并启用『Google Drive API『、『Google Calendar API『和『Google Tasks API『。\n3. *OAuth 同意：* 进入『API 和服务『>『OAuth 同意屏幕『，选择『外部『，填写必填字段，在『受众群体『部分将您的电子邮件添加到『测试用户『（必须）。\n4. *凭据：* 进入『API 和服务『>『凭据『，点击『创建凭据『>『OAuth 客户端 ID『，选择『桌面应用程序『，命名后点击『创建『。\n5. *下载：* 在新客户端 ID 旁边点击下载（JSON）图标，保存并通过回复文件使用 `.gauth import`。\n6. *授权：* 点击下方链接进行授权：\n{0}\n\n7. *完成：* 登录，接受『未验证应用『警告（点击『高级『>『转到 Levanter『），从重定向后的地址栏复制完整 URL，然后发送：\n`.gauth code <复制的URL>`",
+      "prompt": "*Google 身份验证设置指南：*\n\n1. *创建项目：* 访问 https://console.cloud.google.com/，点击『选择项目『>『新建项目『，命名为『CODEX MD『后点击『创建『。\n2. *启用 API：* 进入『API 和服务『>『库『，搜索并启用『Google Drive API『、『Google Calendar API『和『Google Tasks API『。\n3. *OAuth 同意：* 进入『API 和服务『>『OAuth 同意屏幕『，选择『外部『，填写必填字段，在『受众群体『部分将您的电子邮件添加到『测试用户『（必须）。\n4. *凭据：* 进入『API 和服务『>『凭据『，点击『创建凭据『>『OAuth 客户端 ID『，选择『桌面应用程序『，命名后点击『创建『。\n5. *下载：* 在新客户端 ID 旁边点击下载（JSON）图标，保存并通过回复文件使用 `.gauth import`。\n6. *授权：* 点击下方链接进行授权：\n{0}\n\n7. *完成：* 登录，接受『未验证应用『警告（点击『高级『>『转到 CODEX MD『），从重定向后的地址栏复制完整 URL，然后发送：\n`.gauth code <复制的URL>`",
       "success": "身份验证成功！",
       "import_success": "`credentials.json` 导入成功！现在使用 `.gauth auth` 进行授权。",
       "import_reply": "请回复 `credentials.json` 文件。",
@@ -985,7 +985,7 @@
       "uploading": "正在将媒体上传到 Drive...",
       "not_authorized": "未授权，请使用 \"backup auth\"。",
       "list": "*Google Drive 文件：*\n\n{0}",
-      "list_empty": "Levanter 文件夹中未找到文件。",
+      "list_empty": "CODEX MD 文件夹中未找到文件。",
       "deleted": "文件删除成功！",
       "invalid_id": "请提供有效的文件 ID。",
       "error": "*错误：* {0}",
