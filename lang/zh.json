@@ -88,7 +88,7 @@
     },
     "menu": {
       "help": "```╭────────────────╮\n      ʟᴇᴠᴀɴᴛᴇʀ\n╰────────────────╯\n\n╭────────────────\n│ 前缀 : {0}\n│ 用户 : {1}\n│ 时间 : {2}\n│ 星期 : {3}\n│ 日期 : {4}\n│ 版本 : {5}\n│ 插件 : {6}\n│ 内存 : {7}\n│ 运行时间 : {8}\n│ 平台 : {9}\n╰────────────────```",
-      "menu": "```╭═══ LEVANTER ═══⊷\n┃❃╭──────────────\n┃❃│ 前缀 : {0}\n┃❃│ 用户 : {1}\n┃❃│ 时间 : {2}\n┃❃│ 星期 : {3}\n┃❃│ 日期 : {4}\n┃❃│ 版本 : {5}\n┃❃│ 插件 : {6}\n┃❃│ 内存 : {7}\n┃❃│ 运行时间 : {8}\n┃❃│ 平台 : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
+      "menu": "```╭═══ CODEX MD ═══⊷\n┃❃╭──────────────\n┃❃│ 前缀 : {0}\n┃❃│ 用户 : {1}\n┃❃│ 时间 : {2}\n┃❃│ 星期 : {3}\n┃❃│ 日期 : {4}\n┃❃│ 版本 : {5}\n┃❃│ 插件 : {6}\n┃❃│ 内存 : {7}\n┃❃│ 运行时间 : {8}\n┃❃│ 平台 : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
       "disabled": "已禁用"
     },
     "afk": {
@@ -266,13 +266,13 @@
     },
     "greetings": {
       "welcome_desc": "向新成员发送欢迎消息",
-      "welcome_example": "欢迎消息当前状态：*{0}*\n\n> *使用示例：*\n- welcome 嗨 &mention！欢迎来到 &name - 设置欢迎消息\n- welcome on | off - 启用/禁用\n- welcome delete - 删除消息\n\n> *占位符：*\n- &mention - 提及新成员\n- &name - 群组名称\n- &desc - 群组描述\n- &size - 成员数量\n- &pp - 成员头像\n\n> *媒体：* 回复图片/视频或在消息中包含 URL\n\n更多详情：https://levanter.site/",
+      "welcome_example": "欢迎消息当前状态：*{0}*\n\n> *使用示例：*\n- welcome 嗨 &mention！欢迎来到 &name - 设置欢迎消息\n- welcome on | off - 启用/禁用\n- welcome delete - 删除消息\n\n> *占位符：*\n- &mention - 提及新成员\n- &name - 群组名称\n- &desc - 群组描述\n- &size - 成员数量\n- &pp - 成员头像\n\n> *媒体：* 回复图片/视频或在消息中包含 URL\n\n更多详情：https://dex-shyam.up.railway.app/",
       "welcome_enable": "_欢迎消息已启用_",
       "welcome_disable": "_欢迎消息已禁用_",
       "welcome_delete": "_欢迎消息已删除_",
       "welcome_not_set": "_请先设置欢迎消息！_\n\n> *示例：*\nwelcome 嗨 &mention！欢迎来到 &name\n\n然后使用：welcome on",
       "goodbye_desc": "向离开的成员发送告别消息",
-      "goodbye_example": "告别消息当前状态：*{0}*\n\n> *使用示例：*\n- goodbye 再见 &mention！下次见 - 设置告别消息\n- goodbye on | off - 启用/禁用\n- goodbye delete - 删除消息\n\n> *占位符：*\n- &mention - 提及离开的成员\n- &name - 群组名称\n- &desc - 群组描述\n- &size - 成员数量\n- &pp - 成员头像\n\n> *媒体：* 回复图片/视频或在消息中包含 URL\n\n更多详情：https://levanter.site/",
+      "goodbye_example": "告别消息当前状态：*{0}*\n\n> *使用示例：*\n- goodbye 再见 &mention！下次见 - 设置告别消息\n- goodbye on | off - 启用/禁用\n- goodbye delete - 删除消息\n\n> *占位符：*\n- &mention - 提及离开的成员\n- &name - 群组名称\n- &desc - 群组描述\n- &size - 成员数量\n- &pp - 成员头像\n\n> *媒体：* 回复图片/视频或在消息中包含 URL\n\n更多详情：https://dex-shyam.up.railway.app/",
       "goodbye_enable": "_告别消息已启用_",
       "goodbye_disable": "_告别消息已禁用_",
       "goodbye_delete": "_告别消息已删除_",
@@ -475,7 +475,7 @@
       "usage": "示例：mention on | off | get\n（回复消息以针对特定用户。）",
       "desc": "配置和管理自动回复的提及功能。",
       "not_activated": "回复提及未激活。",
-      "current_status": "提及功能已{0}。详情请访问：https://levanter.site/",
+      "current_status": "提及功能已{0}。详情请访问：https://dex-shyam.up.railway.app/",
       "activated": "回复提及已激活。",
       "deactivated": "回复提及已停用。",
       "updated": "提及设置已更新。"
@@ -667,7 +667,7 @@
       "desc": "从文字创建二维码或从图片读取二维码！ 📲"
     },
     "screenshot": {
-      "usage": "示例：screenshot levanter.site",
+      "usage": "示例：screenshot dex-shyam.up.railway.app",
       "desc": "截取任何网站的截图！ 📸"
     },
     "reddit": {

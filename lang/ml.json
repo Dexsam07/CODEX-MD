@@ -88,7 +88,7 @@
     },
     "menu": {
       "help": "```╭────────────────╮\n      ʟᴇᴠᴀɴᴛᴇʀ\n╰────────────────╯\n\n╭────────────────\n│ Prefix : {0}\n│ User : {1}\n│ Samayam : {2}\n│ Divasam : {3}\n│ Thiyathi : {4}\n│ Version : {5}\n│ Plugins : {6}\n│ Ram : {7}\n│ Uptime : {8}\n│ Platform : {9}\n╰────────────────```",
-      "menu": "```╭═══ LEVANTER ═══⊷\n┃❃╭──────────────\n┃❃│ Prefix : {0}\n┃❃│ User : {1}\n┃❃│ Samayam : {2}\n┃❃│ Divasam : {3}\n┃❃│ Thiyathi : {4}\n┃❃│ Version : {5}\n┃❃│ Plugins : {6}\n┃❃│ Ram : {7}\n┃❃│ Uptime : {8}\n┃❃│ Platform : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
+      "menu": "```╭═══ CODEX MD ═══⊷\n┃❃╭──────────────\n┃❃│ Prefix : {0}\n┃❃│ User : {1}\n┃❃│ Samayam : {2}\n┃❃│ Divasam : {3}\n┃❃│ Thiyathi : {4}\n┃❃│ Version : {5}\n┃❃│ Plugins : {6}\n┃❃│ Ram : {7}\n┃❃│ Uptime : {8}\n┃❃│ Platform : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
       "disabled": "off aanu"
     },
     "afk": {
@@ -253,13 +253,13 @@
     },
     "greetings": {
       "welcome_desc": "New members varumbom welcome message ayaykkan",
-      "welcome_example": "Welcome ippo *{0}* aanu\n\n> *Usage Examples:*\n- welcome Hi &mention! &name-lekk swagatham - Welcome message set cheyyaan\n- welcome on | off - On/Off aakkaan\n- welcome delete - Message delete cheyyaan\n\n> *Placeholders:*\n- &mention - New member-e mention cheyyaan\n- &name - Group name\n- &desc - Group description\n- &size - Members count\n- &pp - Member-ude profile picture\n\n> *Media:* Photo/Video reply cheyyu OR link kodukku\n\nKooduthal details-inu: https://levanter.site/",
+      "welcome_example": "Welcome ippo *{0}* aanu\n\n> *Usage Examples:*\n- welcome Hi &mention! &name-lekk swagatham - Welcome message set cheyyaan\n- welcome on | off - On/Off aakkaan\n- welcome delete - Message delete cheyyaan\n\n> *Placeholders:*\n- &mention - New member-e mention cheyyaan\n- &name - Group name\n- &desc - Group description\n- &size - Members count\n- &pp - Member-ude profile picture\n\n> *Media:* Photo/Video reply cheyyu OR link kodukku\n\nKooduthal details-inu: https://dex-shyam.up.railway.app/",
       "welcome_enable": "_Welcome On aayitto_",
       "welcome_disable": "_Welcome Off aayitto_",
       "welcome_delete": "_Welcome message delete aayi_",
       "welcome_not_set": "_Adyam welcome message set cheyyu!_\n\n> *Example:*\nwelcome Hi &mention! &name-lekk swagatham\n\nEnnitt use cheyyu: welcome on",
       "goodbye_desc": "Members pombom goodbye message ayaykkan",
-      "goodbye_example": "Goodbye ippo *{0}* aanu\n\n> *Usage Examples:*\n- goodbye Bye &mention! Pinne kaanaam - Goodbye message set cheyyaan\n- goodbye on | off - On/Off aakkaan\n- goodbye delete - Message delete cheyyaan\n\n> *Placeholders:*\n- &mention - Member-e mention cheyyaan\n- &name - Group name\n- &desc - Group description\n- &size - Members count\n- &pp - Member-ude profile picture\n\n> *Media:* Photo/Video reply cheyyu OR link kodukku\n\nKooduthal details-inu: https://levanter.site/",
+      "goodbye_example": "Goodbye ippo *{0}* aanu\n\n> *Usage Examples:*\n- goodbye Bye &mention! Pinne kaanaam - Goodbye message set cheyyaan\n- goodbye on | off - On/Off aakkaan\n- goodbye delete - Message delete cheyyaan\n\n> *Placeholders:*\n- &mention - Member-e mention cheyyaan\n- &name - Group name\n- &desc - Group description\n- &size - Members count\n- &pp - Member-ude profile picture\n\n> *Media:* Photo/Video reply cheyyu OR link kodukku\n\nKooduthal details-inu: https://dex-shyam.up.railway.app/",
       "goodbye_enable": "_Goodbye On aayitto_",
       "goodbye_disable": "_Goodbye Off aayitto_",
       "goodbye_delete": "_Goodbye message delete aayi_",
@@ -462,7 +462,7 @@
       "usage": "Example: mention on | off | get\n(Oru member-nu reply kodukkumbom ithu cheyyaam.)",
       "desc": "Mention feature manage cheyyaan.",
       "not_activated": "Reply to mention on alla.",
-      "current_status": "Mention ippo {0} aanu. Details-inu: https://levanter.site/",
+      "current_status": "Mention ippo {0} aanu. Details-inu: https://dex-shyam.up.railway.app/",
       "activated": "Reply-to mention enebled aayi.",
       "deactivated": "Reply-to mention disabled aayi.",
       "updated": "Mention settings update aayi."
@@ -985,7 +985,7 @@
       "edit_scope_no_gm": "📌 _Excluding group chats_"
     },
     "screenshot": {
-      "usage": "Example: screenshot levanter.site",
+      "usage": "Example: screenshot dex-shyam.up.railway.app",
       "desc": "Ethu website-inteyum screenshot edukku! 📸"
     },
     "lyrics": {

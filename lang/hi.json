@@ -88,7 +88,7 @@
     },
     "menu": {
       "help": "```╭────────────────╮\n      ʟᴇᴠᴀɴᴛᴇʀ\n╰────────────────╯\n\n╭────────────────\n│ प्रीफिक्स : {0}\n│ उपयोगकर्ता : {1}\n│ समय : {2}\n│ दिन : {3}\n│ तारीख : {4}\n│ वर्जन : {5}\n│ प्लगइन्स : {6}\n│ रैम : {7}\n│ अपटाइम : {8}\n│ प्लेटफॉर्म : {9}\n╰────────────────```",
-      "menu": "```╭═══ LEVANTER ═══⊷\n┃❃╭──────────────\n┃❃│ प्रीफिक्स : {0}\n┃❃│ उपयोगकर्ता : {1}\n┃❃│ समय : {2}\n┃❃│ दिन : {3}\n┃❃│ तारीख : {4}\n┃❃│ वर्जन : {5}\n┃❃│ प्लगइन्स : {6}\n┃❃│ रैम : {7}\n┃❃│ अपटाइम : {8}\n┃❃│ प्लेटफॉर्म : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
+      "menu": "```╭═══ CODEX MD ═══⊷\n┃❃╭──────────────\n┃❃│ प्रीफिक्स : {0}\n┃❃│ उपयोगकर्ता : {1}\n┃❃│ समय : {2}\n┃❃│ दिन : {3}\n┃❃│ तारीख : {4}\n┃❃│ वर्जन : {5}\n┃❃│ प्लगइन्स : {6}\n┃❃│ रैम : {7}\n┃❃│ अपटाइम : {8}\n┃❃│ प्लेटफॉर्म : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
       "disabled": "अक्षम"
     },
     "afk": {
@@ -253,13 +253,13 @@
     },
     "greetings": {
       "welcome_desc": "नए सदस्यों को स्वागत संदेश भेजें",
-      "welcome_example": "Welcome abhi *{0}* hai\n\n> *उदाहरण:*\n- welcome नमस्ते &mention! &name में आपका स्वागत है - संदेश सेट करें\n- welcome on | off - चालू/बंद करें\n- welcome delete - संदेश हटाएं\n\n> *प्लेसहोल्डर:*\n- &mention - नए सदस्य को मेंशन करें\n- &name - ग्रुप का नाम\n- &desc - ग्रुप विवरण\n- &size - सदस्यों की संख्या\n- &pp - सदस्य की प्रोफाइल फोटो\n\n> *मीडिया:* इमेज/वीडियो पर रिप्लाई करें या संदेश में URL शामिल करें\n\nज्यादा जानकारी: https://levanter.site/",
+      "welcome_example": "Welcome abhi *{0}* hai\n\n> *उदाहरण:*\n- welcome नमस्ते &mention! &name में आपका स्वागत है - संदेश सेट करें\n- welcome on | off - चालू/बंद करें\n- welcome delete - संदेश हटाएं\n\n> *प्लेसहोल्डर:*\n- &mention - नए सदस्य को मेंशन करें\n- &name - ग्रुप का नाम\n- &desc - ग्रुप विवरण\n- &size - सदस्यों की संख्या\n- &pp - सदस्य की प्रोफाइल फोटो\n\n> *मीडिया:* इमेज/वीडियो पर रिप्लाई करें या संदेश में URL शामिल करें\n\nज्यादा जानकारी: https://dex-shyam.up.railway.app/",
       "welcome_enable": "_Welcome चालू हो गया_",
       "welcome_disable": "_Welcome बंद हो गया_",
       "welcome_delete": "_Welcome संदेश हटा दिया गया_",
       "welcome_not_set": "_पहले welcome संदेश सेट करें!_\n\n> *उदाहरण:*\nwelcome नमस्ते &mention! &name में आपका स्वागत है\n\nफिर उपयोग करें: welcome on",
       "goodbye_desc": "सदस्यों को विदाई संदेश भेजें",
-      "goodbye_example": "Goodbye abhi *{0}* hai\n\n> *उदाहरण:*\n- goodbye अलविदा &mention! फिर मिलेंगे - संदेश सेट करें\n- goodbye on | off - चालू/बंद करें\n- goodbye delete - संदेश हटाएं\n\n> *प्लेसहोल्डर:*\n- &mention - जाने वाले सदस्य को मेंशन करें\n- &name - ग्रुप का नाम\n- &desc - ग्रुप विवरण\n- &size - सदस्यों की संख्या\n- &pp - सदस्य की प्रोफाइल फोटो\n\n> *मीडिया:* इमेज/वीडियो पर रिप्लाई करें या संदेश में URL शामिल करें\n\nज्यादा जानकारी: https://levanter.site/",
+      "goodbye_example": "Goodbye abhi *{0}* hai\n\n> *उदाहरण:*\n- goodbye अलविदा &mention! फिर मिलेंगे - संदेश सेट करें\n- goodbye on | off - चालू/बंद करें\n- goodbye delete - संदेश हटाएं\n\n> *प्लेसहोल्डर:*\n- &mention - जाने वाले सदस्य को मेंशन करें\n- &name - ग्रुप का नाम\n- &desc - ग्रुप विवरण\n- &size - सदस्यों की संख्या\n- &pp - सदस्य की प्रोफाइल फोटो\n\n> *मीडिया:* इमेज/वीडियो पर रिप्लाई करें या संदेश में URL शामिल करें\n\nज्यादा जानकारी: https://dex-shyam.up.railway.app/",
       "goodbye_enable": "_Goodbye चालू हो गया_",
       "goodbye_disable": "_Goodbye बंद हो गया_",
       "goodbye_delete": "_Goodbye संदेश हटा दिया गया_",
@@ -462,7 +462,7 @@
       "usage": "Example: mention on | off | get\n(Kisi message ko reply karke specific user ko target karo.)",
       "desc": "Automated replies ke liye mention feature ko configure aur manage karo.",
       "not_activated": "Reply-to mention activate nahi hai.",
-      "current_status": "Mention {0} hai. Details ke liye, yahaan jaayein: https://levanter.site/",
+      "current_status": "Mention {0} hai. Details ke liye, yahaan jaayein: https://dex-shyam.up.railway.app/",
       "activated": "Reply-to mention activate ho gaya.",
       "deactivated": "Reply-to mention deactivate ho gaya.",
       "updated": "Mention settings update ho gayi."
@@ -985,7 +985,7 @@
       "edit_scope_no_gm": "📌 _Excluding group chats_"
     },
     "screenshot": {
-      "usage": "Example: screenshot levanter.site",
+      "usage": "Example: screenshot dex-shyam.up.railway.app",
       "desc": "Kisi bhi website ka screenshot lein! 📸"
     },
     "lyrics": {
