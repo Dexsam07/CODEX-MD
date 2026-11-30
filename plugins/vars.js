@@ -13,6 +13,29 @@ const isOn = async (fn, ...args) => {
   }
 }
 
+// Settings changed with commands (.delete p, .read on, .online on ...) live in
+// the running session, and on some hosts getVars does not return them.
+const norm = (v) => {
+  const t = String(v === undefined || v === null ? '' : v).trim()
+  return ['', 'null', 'undefined', 'false', 'off'].includes(t) ? '' : t
+}
+const liveSettings = (id, vars) => {
+  try {
+    const session = require('../lib/config')[id]
+    const defaults = require('../config')
+    if (!session || !session.env) return {}
+    const out = {}
+    for (const key of Object.keys(session.env)) {
+      if (key in vars || key.startsWith('SECRET_') || !(key in defaults)) continue
+      const value = norm(session.env[key])
+      if (value && value !== norm(defaults[key])) out[key] = session.env[key]
+    }
+    return out
+  } catch (e) {
+    return {}
+  }
+}
+
 const enabledFeatures = async (message) => {
   const { jid, id } = message
   const chat = []
@@ -91,7 +114,9 @@ bot(
   },
   async (message, match) => {
     const vars = await getVars(message.id)
-    const sortedVars = sortObject(vars)
+    const sortedVars = sortObject({ ...vars, ...liveSettings(message.id, vars) })
+    // never print the full session id in a chat
+    if (sortedVars.SESSION_ID) sortedVars.SESSION_ID = String(sortedVars.SESSION_ID).slice(0, 6) + '****'
     const allVars = Object.entries(sortedVars)
       .map(([key, value]) => `${key} = ${value}`)
       .join('\n\n')
