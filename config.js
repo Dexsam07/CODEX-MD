@@ -7,7 +7,13 @@ const databasePath = path.join(__dirname, './database.db')
 if (existsSync(configPath)) require('dotenv').config({ path: configPath })
 // Google Drive backup folder name (lib default is the upstream bot's name)
 process.env.BACKUP_FOLDER = process.env.BACKUP_FOLDER || 'CODEX MD'
-const toBool = (x) => x == 'true'
+// accept true / True / TRUE / "true" / ' true ' (phone keyboards capitalise or add spaces)
+const toBool = (x) =>
+  String(x === undefined || x === null ? '' : x)
+    .trim()
+    .replace(/^["']+|["']+$/g, '')
+    .trim()
+    .toLowerCase() === 'true'
 const DATABASE_URL =
   process.env.DATABASE_URL === undefined ? databasePath : process.env.DATABASE_URL
 const normalizeMode = (raw) => {
