@@ -3,10 +3,15 @@
  *  🔐 CODEX MD - OWNER NOTICE / WARNING ⚠️
  * ============================================================
  *  🚫 This code is encrypted. Do not try to modify it.
+ *  🚫 Ye code encrypted hai, isko chhedna mana hai.
  *  ✏️ If you edit or change anything in this file,
  *     the bot will not work. ❌
+ *  ✏️ Is file me kuch bhi edit ya change karoge
+ *     to bot nahi chalega. ❌
  *  🔓 Even if you try to decode it, you will not be
  *     able to use it. 🛡️
+ *  🔓 Decode karne ki koshish karoge tab bhi tum
+ *     isko use nahi kar paoge. 🛡️
  *  👑 Owner: SHYAM (MR SHYAM) 💚
  * ============================================================
  */
