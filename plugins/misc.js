@@ -38,12 +38,10 @@ async function handleSetting(message, setting, match) {
 const DEFAULT_STATUS_EMOJI = '💚'
 const isOff = (v) =>
   !v || ['false', 'off', 'null', 'undefined', ''].includes(String(v).trim().toLowerCase())
-// "💚.🔥", "💚,🔥", "💚 🔥" and "💚🔥" all mean the same list; the lib only
-// splits on commas, so store commas and drop anything that is not an emoji
+// the existing comma list ("💚,🔥"); drop anything that is not an emoji so a
+// typo can never become a reaction WhatsApp silently refuses
 const statusEmojis = (value) => {
-  const parts = String(value || '')
-    .replace(/^emoji\b/i, '')
-    .split(/[\s,.|/]+/)
+  const parts = String(value || '').split(/[\s,]+/)
     .filter(Boolean)
   const graphemes = (text) => {
     try {
@@ -52,9 +50,9 @@ const statusEmojis = (value) => {
       return Array.from(text)
     }
   }
-  return parts
-    .flatMap(graphemes)
-    .filter((g) => /[\p{Extended_Pictographic}\p{Regional_Indicator}\u20E3]/u.test(g))
+  const all = parts.flatMap(graphemes)
+  const isEmoji = (g) => /[\p{Extended_Pictographic}\p{Regional_Indicator}\u20E3]/u.test(g)
+  return all.length && all.every(isEmoji) ? all : []
 }
 const sessionEnv = (id) => {
   try {
@@ -88,11 +86,11 @@ bot(
 
     if (first === 'react') {
       const value = rest.join(' ').trim()
-      if (!value) return await message.send('Usage: status react 💚,🔥 | status react emoji 💚.🔥 | status react off')
-      const off = ['off', 'false'].includes(value.replace(/^emoji\b\s*/i, '').toLowerCase())
+      if (!value) return await message.send('Usage: status react 💚,🔥 | status react off')
+      const off = ['off', 'false'].includes(value.toLowerCase())
       const emojis = off ? [] : statusEmojis(value)
       if (!off && !emojis.length) {
-        return await message.send('Usage: status react 💚,🔥 | status react emoji 💚.🔥 | status react off')
+        return await message.send('Usage: status react 💚,🔥 | status react off')
       }
       await setVar({ STATUS_VIEW_EMOJI: off ? 'false' : emojis.join(',') }, message.id)
       // a reaction only goes out for a status the bot handles, so seen must be on

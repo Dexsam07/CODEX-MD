@@ -16,8 +16,7 @@ const toBool = (x) =>
     .toLowerCase() === 'true'
 // The lib compares these against exact lowercase 'false', so a Railway
 // variable typed as False / OFF / "false" must be normalised here or the
-// feature stays on. Emoji lists typed with dots ("💚.🔥") become commas,
-// the only separator the lib splits on.
+// feature stays on.
 const cleanValue = (x) =>
   String(x === undefined || x === null ? '' : x)
     .trim()
@@ -35,13 +34,13 @@ const normalizeEmojiList = (x, fallback) => {
   const v = cleanValue(x)
   if (!v) return fallback
   if (['false', 'off', 'null', 'undefined', 'no'].includes(v.toLowerCase())) return 'false'
-  return v.replace(/[\s.|/]+/g, ',').replace(/,+/g, ',').replace(/^,|,$/g, '') || fallback
+  return v.replace(/\s+/g, '').replace(/,+/g, ',').replace(/^,|,$/g, '') || fallback
 }
 const normalizeAreact = (x) => {
   const v = cleanValue(x)
   if (!v) return '💚'
   if (['false', 'off', 'null', 'undefined', 'no'].includes(v.toLowerCase())) return 'false'
-  const tokens = v.split(/\s+/).filter((t) => t.toLowerCase() !== 'emoji')
+  const tokens = v.split(/\s+/)
   const scope = ['p', 'g'].includes((tokens[0] || '').toLowerCase())
     ? tokens.shift().toLowerCase() + ' '
     : ''

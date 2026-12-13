@@ -12,8 +12,7 @@ const sessionEnv = (id) => {
 }
 const isOff = (v) => !v || ['false', 'off', 'null', 'undefined', ''].includes(String(v).trim().toLowerCase())
 
-// Split an emoji list the ways users actually type it:
-// "💚,🔥"  "💚.🔥.😍"  "💚 🔥"  "💚🔥"  ->  ['💚', '🔥', ...]
+// Split the existing comma emoji list: "💚,🔥" -> ['💚', '🔥']
 // Anything that is not an emoji grapheme is dropped, so a typo can never
 // become a reaction WhatsApp silently refuses.
 const graphemes = (text) => {
@@ -24,11 +23,16 @@ const graphemes = (text) => {
   }
 }
 const isEmoji = (g) => /[\p{Extended_Pictographic}\p{Regional_Indicator}\u20E3]/u.test(g)
-const splitEmojis = (value) =>
-  String(value || '')
-    .split(/[\s,.|/]+/)
+const splitEmojis = (value) => {
+  const parts = String(value || '')
+    .split(/[\s,]+/)
+    .filter(Boolean)
     .flatMap((part) => graphemes(part))
-    .filter(isEmoji)
+  // strict: only the existing comma list is accepted, anything else
+  // (words, dots, plain text) is rejected instead of silently stored
+  if (!parts.length || !parts.every(isEmoji)) return []
+  return parts
+}
 
 // AREACT value: 'false' = off | '💚,🔥' = all chats | 'p 💚' = DM only |
 // 'g 💚' = group only | 'false p 💚,🔥' = off, list kept for the next "on"
@@ -41,12 +45,8 @@ const parseAreact = (value, { keepOffList = false } = {}) => {
     tokens.shift()
   }
   let scope = 'all'
-  const scopeAt = tokens.findIndex((t) => ['p', 'g', 'dm', 'group'].includes(t.toLowerCase()))
-  if (scopeAt !== -1) {
-    const token = tokens.splice(scopeAt, 1)[0].toLowerCase()
-    scope = token === 'dm' ? 'p' : token === 'group' ? 'g' : token
-  }
-  const emojis = splitEmojis(tokens.filter((t) => t.toLowerCase() !== 'emoji').join(' '))
+  if (tokens[0] === 'p' || tokens[0] === 'g') scope = tokens.shift()
+  const emojis = splitEmojis(tokens.join(' '))
   if (!emojis.length) return null
   if (off && !keepOffList) return null
   return { scope, emojis, off }
@@ -60,19 +60,18 @@ const areactInfo = (id) => {
   return `*Auto react :* ${parsed.emojis.join(',')} (${where})`
 }
 const AUTOREACT_USAGE =
-  'Usage:\nautoreact on | autoreact off\nautoreact emoji 💚.🔥.😍\nautoreact 💚,🔥\nautoreact p 💚 (DM only)\nautoreact g 💚 (group only)'
+  'Usage:\nautoreact on | autoreact off\nautoreact 💚,🔥\nautoreact p 💚 (DM only)\nautoreact g 💚 (group only)'
 
 bot(
   {
     pattern: 'autoreact ?(.*)',
-    desc: 'Auto react to incoming messages: autoreact on/off/emoji 💚.🔥/p/g',
+    desc: 'Auto react to incoming messages: autoreact on/off/p/g or emoji list',
     type: 'whatsapp',
   },
   async (message, match) => {
     match = (match || '').trim()
     if (!match) return await message.send(`${areactInfo(message.id)}\n\n${AUTOREACT_USAGE}`)
-    // "autoreact emoji 💚.🔥" and "autoreact emoji on" both work
-    const body = match.replace(/^emoji\b\s*/i, '').trim()
+    const body = match
     const lower = body.toLowerCase()
     if (lower === 'off' || lower === 'false') {
       const current = parseAreact(sessionEnv(message.id).AREACT, { keepOffList: true })

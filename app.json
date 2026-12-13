@@ -109,7 +109,7 @@
       "value": "💚"
     },
     "AREACT": {
-      "description": "message auto react emoji list (comma or dot separated), p = DM only, g = group only, false to disable",
+      "description": "message auto react emoji list, p = DM only, g = group only, false to disable",
       "required": false,
       "value": "💚"
     },
