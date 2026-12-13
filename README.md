@@ -92,6 +92,106 @@ The repository includes `config.env.example` and `config.json.example`. Copy the
 | `API_PUBLIC_URL` | Public base URL used in media links. |
 | `API_WEBHOOK_URL` | Optional URL receiving incoming-message webhooks. |
 
+## Deploy on a hosting site (Railway / Heroku / Render / Koyeb)
+
+> **⚠️ NOTICE — read this first**
+>
+> - Put your variables in the hosting site's **Variables / Config Vars / Environment** section only. **Never** write a real `SESSION_ID` inside GitHub, `index.js`, or any code file — anyone can then run your bot on your number.
+> - Variable names must be spelled **exactly** as below, in capital letters: `SESSION_ID` works, `Session`, `SESSIONID` and `session_id` do not.
+> - Write `true` in small letters, with no quotes and no spaces: `VPS=true` ✅ — `VPS="True"` ❌
+> - One `SESSION_ID` can run in **only one place** at a time. Do not run the same session on Railway + a panel + Termux together, or the bot will keep disconnecting.
+> - After adding or changing any variable, **redeploy / restart** the service, otherwise the old values keep running.
+> - Free plans on most sites sleep after some idle time, so the bot goes offline. For a bot that must stay online 24×7, use a paid plan, a VPS, or a bot panel.
+
+### Step 1 — Get your SESSION_ID
+
+Open the session site, pair your WhatsApp number, and copy the session ID it gives you. It starts with `DEX~`:
+
+[Open CODEX MD session dashboard](https://dex-shyam.up.railway.app/session)
+
+### Step 2 — Add these variables on the hosting site
+
+These are the variables every deployment needs. Copy the block, replace the example values with your own, and paste it where your hosting site asks for variables (see Step 3 for each site):
+
+```env
+SESSION_ID=DEX~your_generated_session_id
+VPS=true
+SUDO=917384287404
+PREFIX=.
+BOT_LANG=en
+AUTO_UPDATE=true
+```
+
+| Variable | Required? | What to write |
+|---|---|---|
+| `SESSION_ID` | **Yes** | Your session ID from the session site. It must start with `DEX~`. |
+| `VPS` | **Yes** on Railway / Render / panels | Always `true` (small letters). Without this the bot stops with a "Failed detect the Platform" error. |
+| `SUDO` | Recommended | Owner number(s) with country code, no `+` and no spaces, for example `917384287404`. For more than one owner, separate with commas. |
+| `DATABASE_URL` | Strongly recommended | A PostgreSQL connection URL. Without it, settings changed by commands (`.status`, `.delete`, toggles) are lost on every restart/redeploy. |
+| `PREFIX` | Optional | Command prefix. Default is `.` |
+| `BOT_LANG` | Optional | Bot language code, for example `en`, `hi`, `bn`, `ur`. |
+| `AUTO_UPDATE` | Optional | `true` lets the bot update itself from this repo. |
+
+Useful optional variables:
+
+```env
+VV=true
+AUTO_STATUS_VIEW=true
+STATUS_VIEW_EMOJI=💚
+AREACT=💚
+ALWAYS_ONLINE=false
+SEND_READ=false
+STICKER_PACKNAME=CODEX MD
+```
+
+- `VV=true` — needed so `.vv` can open view-once photo/video/voice messages.
+- `AUTO_STATUS_VIEW` / `STATUS_VIEW_EMOJI` — auto status seen + react. Both are ON by default; set `AUTO_STATUS_VIEW=false` to turn status seen off, or `STATUS_VIEW_EMOJI=false` to turn only the react off. For more than one emoji, write them comma-separated, for example `💚,🔥`.
+- `AREACT` — auto react on messages. Write an emoji list, or `false` to turn it off.
+
+### Step 3 — Where to paste them, site by site
+
+**Railway**
+1. New Project → **Deploy from GitHub repo** → select `Dexsam07/CODEX-MD`.
+2. Open the service → **Variables** tab → **New Variable**, or use the **RAW Editor** and paste the whole block above at once.
+3. Add `SESSION_ID` and `VPS=true` first, then the rest.
+4. For the database: **+ New → Database → PostgreSQL**, then in the bot service add `DATABASE_URL` referencing the Postgres service.
+5. Click **Deploy** (or Redeploy) and watch **Deploy Logs** until the bot connects.
+
+**Heroku**
+1. Create a new app and connect this GitHub repo (the included `app.json` and `heroku.yml` are used automatically), or use the Heroku deploy button if one is shown.
+2. App → **Settings → Config Vars → Reveal Config Vars** → add each variable there.
+3. On Heroku, also add `HEROKU_APP_NAME` (your exact app name) and `HEROKU_API_KEY` (from your Heroku account settings) so `.setvar` and restart commands work. `VPS` is not needed on Heroku.
+4. Add the **Heroku Postgres** add-on; it creates `DATABASE_URL` automatically.
+5. Deploy the `master` branch and turn the **worker** dyno ON under **Resources**.
+
+**Render**
+1. New → **Background Worker** (recommended for a bot) → connect this GitHub repo. Docker is detected from the included `Dockerfile`.
+2. Service → **Environment** → **Add Environment Variable**, or **Add from .env** and paste the whole block above.
+3. `SESSION_ID` and `VPS=true` are compulsory. Optionally add `RENDER_NAME` (your service name) and `RENDER_API_KEY` so the bot can restart itself after `.setvar`.
+4. Create a Render **PostgreSQL** database and copy its connection URL into `DATABASE_URL`.
+5. Note: Render's free web services sleep after about 15 minutes idle, so a free deploy will not stay online 24×7.
+
+**Koyeb**
+1. Create a service from this GitHub repo (Dockerfile build).
+2. Service → **Environment variables** → add `SESSION_ID`, `KOYEB=true`, `KOYEB_NAME` (your service name) and `KOYEB_API` (your Koyeb API token).
+3. Add a PostgreSQL database and set `DATABASE_URL`.
+4. Deploy and check the logs until the bot connects.
+
+**Panel / Katabump / bot-hosting type sites**
+- If the panel asks for a startup file or clones the repo for you, set the same variables in the panel's **Variables / Environment** page: `SESSION_ID`, `VPS=true`, `SUDO`, and `DATABASE_URL` if you have one.
+- If the panel has no variables page, create a `config.env` file in the bot folder with the block above. Never upload that file to GitHub.
+
+### Common problems
+
+| Problem | Fix |
+|---|---|
+| `Failed detect the Platform` | `VPS` variable is missing or wrong. Add `VPS=true` (small `true`, no quotes), then redeploy. On Heroku, check `HEROKU_APP_NAME` + `HEROKU_API_KEY` instead. |
+| QR code shows in logs again and again | `SESSION_ID` is missing, empty, or expired. Generate a fresh one from the session site and update the variable. |
+| Bot connects, then disconnects again and again | The same `SESSION_ID` is running somewhere else too. Stop the other copy, or generate a new session ID. |
+| Settings reset after every restart | No `DATABASE_URL`. Add a PostgreSQL database as shown above. |
+| Commands work in groups but not in private chat | Old/expired session. Remove the linked device in WhatsApp → Linked Devices, generate a fresh `SESSION_ID`, and redeploy. |
+| `.vv` does not open view-once | Add `VV=true`, redeploy, and test with a view-once sent from **another** number. |
+
 ## API mode
 
 Set the following values to enable the optional API:
