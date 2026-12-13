@@ -95,7 +95,14 @@ module.exports = {
   MAX_UPLOAD: process.env.MAX_UPLOAD || 230,
   REJECT_CALL: process.env.REJECT_CALL,
   VPS: toBool(process.env.VPS),
-  AUTO_STATUS_VIEW: (process.env.AUTO_STATUS_VIEW || 'false').trim(),
+  // status seen + react default ON so a Railway restart/redeploy (no DATABASE_URL)
+  // does not silently turn them off; set the Railway variable to 'false' to disable
+  AUTO_STATUS_VIEW: (process.env.AUTO_STATUS_VIEW || 'true').trim(),
+  STATUS_VIEW_EMOJI: (process.env.STATUS_VIEW_EMOJI || '💚').trim(),
+  // message auto-react: emoji list, 'p' = DM only, 'g' = group only, 'false' = off
+  AREACT: (process.env.AREACT || '💚').trim(),
+  // default channel for .chstatus (newsletter JID), optional
+  CHANNEL_JID: (process.env.CHANNEL_JID || '').trim(),
   SEND_READ: process.env.SEND_READ,
   KOYEB: toBool(process.env.KOYEB),
   KOYEB_NAME: (process.env.KOYEB_NAME || '').trim(),

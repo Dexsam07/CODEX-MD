@@ -99,9 +99,24 @@
       "value": "false"
     },
     "AUTO_STATUS_VIEW": {
-      "description": "view others status",
+      "description": "view others status (default on)",
       "required": false,
-      "value": "false"
+      "value": "true"
+    },
+    "STATUS_VIEW_EMOJI": {
+      "description": "emoji list for status auto react, false to disable",
+      "required": false,
+      "value": "💚"
+    },
+    "AREACT": {
+      "description": "message auto react emoji list, p = DM only, g = group only, false to disable",
+      "required": false,
+      "value": "💚"
+    },
+    "CHANNEL_JID": {
+      "description": "default channel newsletter JID for .chstatus",
+      "required": false,
+      "value": ""
     },
     "SEND_READ": {
       "description": "send blue tick",
