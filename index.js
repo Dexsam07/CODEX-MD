@@ -2,11 +2,11 @@
  * ============================================================
  *  🔐 CODEX MD - OWNER NOTICE / WARNING ⚠️
  * ============================================================
- *  🚫 Ye code encrypted hai, isko chhedna mana hai.
- *  ✏️ Is file me koi bhi edit ya change karne ki koshish
- *     karoge to bot nahi chalega. ❌
- *  🔓 Isko decode karne ki koshish karoge tab bhi tum
- *     isko use nahi kar paoge. 🛡️
+ *  🚫 This code is encrypted. Do not try to modify it.
+ *  ✏️ If you edit or change anything in this file,
+ *     the bot will not work. ❌
+ *  🔓 Even if you try to decode it, you will not be
+ *     able to use it. 🛡️
  *  👑 Owner: SHYAM (MR SHYAM) 💚
  * ============================================================
  */
