@@ -135,6 +135,9 @@ module.exports = {
   AREACT: normalizeAreact(process.env.AREACT),
   // default channel for .chstatus (newsletter JID), optional
   CHANNEL_JID: (process.env.CHANNEL_JID || '').trim(),
+  // menu photo: empty = built-in default photo, 'off' = text only,
+  // otherwise an https image URL (see .setmenu)
+  MENU_IMAGE: cleanValue(process.env.MENU_IMAGE),
   SEND_READ: process.env.SEND_READ,
   KOYEB: toBool(process.env.KOYEB),
   KOYEB_NAME: (process.env.KOYEB_NAME || '').trim(),

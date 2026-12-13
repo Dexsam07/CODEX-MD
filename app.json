@@ -118,6 +118,11 @@
       "required": false,
       "value": ""
     },
+    "MENU_IMAGE": {
+      "description": "menu photo https image url, empty for default photo, off for text only",
+      "required": false,
+      "value": ""
+    },
     "SEND_READ": {
       "description": "send blue tick",
       "required": false,
