@@ -25,15 +25,31 @@ const liveSettings = (id, vars) => {
     const defaults = require('../config')
     if (!session || !session.env) return {}
     const out = {}
+    // auto features are ON by default now; they must still show in .allvar
+    // even when nobody changed them from the default
+    const alwaysShow = ['AUTO_STATUS_VIEW', 'STATUS_VIEW_EMOJI', 'AREACT']
     for (const key of Object.keys(session.env)) {
       if (key in vars || key.startsWith('SECRET_') || !(key in defaults)) continue
       const value = norm(session.env[key])
-      if (value && value !== norm(defaults[key])) out[key] = session.env[key]
+      if (value && (value !== norm(defaults[key]) || alwaysShow.includes(key))) out[key] = session.env[key]
     }
     return out
   } catch (e) {
     return {}
   }
+}
+const sessionValue = (id, key) => {
+  try {
+    const session = require('../lib/config')[id]
+    if (session && session.env && session.env[key] !== undefined && session.env[key] !== '') {
+      return session.env[key]
+    }
+  } catch (e) {}
+  try {
+    const defaults = require('../config')
+    if (defaults[key] !== undefined && defaults[key] !== '') return defaults[key]
+  } catch (e) {}
+  return undefined
 }
 
 const enabledFeatures = async (message) => {
@@ -68,8 +84,11 @@ bot(
   async (message, match) => {
     if (!match) return await message.send(lang.plugins.getvar.usage)
     const vars = await getVars(message.id)
-    match = match.toUpperCase()
-    if (vars[match]) return await message.send(`${match} = ${vars[match]}`)
+    match = match.trim().toUpperCase()
+    // settings that live in the running session / config defaults (AREACT,
+    // AUTO_STATUS_VIEW ...) are not in getVars on every host
+    const value = vars[match] !== undefined && vars[match] !== '' ? vars[match] : sessionValue(message.id, match)
+    if (value !== undefined) return await message.send(`${match} = ${value}`)
     return await message.send(lang.plugins.getvar.not_found.format(match))
   }
 )
@@ -115,8 +134,12 @@ bot(
   async (message, match) => {
     const vars = await getVars(message.id)
     const sortedVars = sortObject({ ...vars, ...liveSettings(message.id, vars) })
-    // never print the full session id in a chat
-    if (sortedVars.SESSION_ID) sortedVars.SESSION_ID = String(sortedVars.SESSION_ID).slice(0, 6) + '****'
+    // never print the full session id or a secret in a chat
+    for (const key of Object.keys(sortedVars)) {
+      if (key === 'SESSION_ID' || /SECRET|TOKEN|PASSWORD|API_KEY|_KEY$/.test(key)) {
+        sortedVars[key] = String(sortedVars[key]).slice(0, 6) + '****'
+      }
+    }
     const allVars = Object.entries(sortedVars)
       .map(([key, value]) => `${key} = ${value}`)
       .join('\n\n')

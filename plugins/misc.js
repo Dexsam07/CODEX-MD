@@ -36,7 +36,26 @@ async function handleSetting(message, setting, match) {
 }
 
 const DEFAULT_STATUS_EMOJI = '💚'
-const isOff = (v) => !v || ['false', 'off', 'null', 'undefined', ''].includes(String(v).trim())
+const isOff = (v) =>
+  !v || ['false', 'off', 'null', 'undefined', ''].includes(String(v).trim().toLowerCase())
+// "💚.🔥", "💚,🔥", "💚 🔥" and "💚🔥" all mean the same list; the lib only
+// splits on commas, so store commas and drop anything that is not an emoji
+const statusEmojis = (value) => {
+  const parts = String(value || '')
+    .replace(/^emoji\b/i, '')
+    .split(/[\s,.|/]+/)
+    .filter(Boolean)
+  const graphemes = (text) => {
+    try {
+      return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map((s) => s.segment)
+    } catch (e) {
+      return Array.from(text)
+    }
+  }
+  return parts
+    .flatMap(graphemes)
+    .filter((g) => /[\p{Extended_Pictographic}\p{Regional_Indicator}\u20E3]/u.test(g))
+}
 const sessionEnv = (id) => {
   try {
     return require('../lib/config')[id].env || {}
@@ -68,10 +87,14 @@ bot(
     const first = cmd.toLowerCase()
 
     if (first === 'react') {
-      const value = rest.join('').trim()
-      if (!value) return await message.send('Usage: status react 💚,🔥 | status react off')
-      const off = ['off', 'false'].includes(value.toLowerCase())
-      await setVar({ STATUS_VIEW_EMOJI: off ? 'false' : value }, message.id)
+      const value = rest.join(' ').trim()
+      if (!value) return await message.send('Usage: status react 💚,🔥 | status react emoji 💚.🔥 | status react off')
+      const off = ['off', 'false'].includes(value.replace(/^emoji\b\s*/i, '').toLowerCase())
+      const emojis = off ? [] : statusEmojis(value)
+      if (!off && !emojis.length) {
+        return await message.send('Usage: status react 💚,🔥 | status react emoji 💚.🔥 | status react off')
+      }
+      await setVar({ STATUS_VIEW_EMOJI: off ? 'false' : emojis.join(',') }, message.id)
       // a reaction only goes out for a status the bot handles, so seen must be on
       if (!off && isOff(sessionEnv(message.id).AUTO_STATUS_VIEW)) {
         await setVar({ AUTO_STATUS_VIEW: 'true' }, message.id)
@@ -81,9 +104,13 @@ bot(
 
     if (first === 'on' || first === 'off') {
       await setVar({ AUTO_STATUS_VIEW: first === 'on' ? 'true' : 'false' }, message.id)
-      // first time only: "status react off" stays off
+      // first time only: "status react off" stays off, a broken stored
+      // value (plain text instead of an emoji) is repaired to the default
       const emoji = sessionEnv(message.id).STATUS_VIEW_EMOJI
-      if (first === 'on' && (emoji === undefined || emoji === null || String(emoji).trim() === '')) {
+      if (
+        first === 'on' &&
+        (emoji === undefined || emoji === null || String(emoji).trim() === '' || (!isOff(emoji) && !statusEmojis(emoji).length))
+      ) {
         await setVar({ STATUS_VIEW_EMOJI: DEFAULT_STATUS_EMOJI }, message.id)
       }
       return await message.send(statusInfo(message.id))
@@ -91,7 +118,15 @@ bot(
 
     // no-dl, hide-view, except-view <jid,...>, only-view <jid,...>, &delay
     const modes = ['no-dl', 'hide-view', 'except-view', 'only-view', '&delay']
-    if (!modes.some((m) => match.toLowerCase().includes(m))) {
+    const lowerMatch = match.toLowerCase()
+    if (!modes.some((m) => lowerMatch.includes(m))) {
+      return await message.send(lang.plugins.status.usage)
+    }
+    // except-view/only-view with no number would silently view every status
+    if (
+      (lowerMatch.includes('except-view') || lowerMatch.includes('only-view')) &&
+      !parsedJid(match).length
+    ) {
       return await message.send(lang.plugins.status.usage)
     }
     await setVar({ AUTO_STATUS_VIEW: match }, message.id)

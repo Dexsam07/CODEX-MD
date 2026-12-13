@@ -14,6 +14,39 @@ const toBool = (x) =>
     .replace(/^["']+|["']+$/g, '')
     .trim()
     .toLowerCase() === 'true'
+// The lib compares these against exact lowercase 'false', so a Railway
+// variable typed as False / OFF / "false" must be normalised here or the
+// feature stays on. Emoji lists typed with dots ("💚.🔥") become commas,
+// the only separator the lib splits on.
+const cleanValue = (x) =>
+  String(x === undefined || x === null ? '' : x)
+    .trim()
+    .replace(/^["']+|["']+$/g, '')
+    .trim()
+const normalizeStatusView = (x) => {
+  const v = cleanValue(x)
+  if (!v) return 'true'
+  const lower = v.toLowerCase()
+  if (['false', 'off', 'null', 'undefined', 'no'].includes(lower)) return 'false'
+  if (['true', 'on', 'yes'].includes(lower)) return 'true'
+  return v
+}
+const normalizeEmojiList = (x, fallback) => {
+  const v = cleanValue(x)
+  if (!v) return fallback
+  if (['false', 'off', 'null', 'undefined', 'no'].includes(v.toLowerCase())) return 'false'
+  return v.replace(/[\s.|/]+/g, ',').replace(/,+/g, ',').replace(/^,|,$/g, '') || fallback
+}
+const normalizeAreact = (x) => {
+  const v = cleanValue(x)
+  if (!v) return '💚'
+  if (['false', 'off', 'null', 'undefined', 'no'].includes(v.toLowerCase())) return 'false'
+  const tokens = v.split(/\s+/).filter((t) => t.toLowerCase() !== 'emoji')
+  const scope = ['p', 'g'].includes((tokens[0] || '').toLowerCase())
+    ? tokens.shift().toLowerCase() + ' '
+    : ''
+  return scope + normalizeEmojiList(tokens.join(' '), '💚')
+}
 const DATABASE_URL =
   process.env.DATABASE_URL === undefined ? databasePath : process.env.DATABASE_URL
 const normalizeMode = (raw) => {
@@ -97,10 +130,10 @@ module.exports = {
   VPS: toBool(process.env.VPS),
   // status seen + react default ON so a Railway restart/redeploy (no DATABASE_URL)
   // does not silently turn them off; set the Railway variable to 'false' to disable
-  AUTO_STATUS_VIEW: (process.env.AUTO_STATUS_VIEW || 'true').trim(),
-  STATUS_VIEW_EMOJI: (process.env.STATUS_VIEW_EMOJI || '💚').trim(),
+  AUTO_STATUS_VIEW: normalizeStatusView(process.env.AUTO_STATUS_VIEW),
+  STATUS_VIEW_EMOJI: normalizeEmojiList(process.env.STATUS_VIEW_EMOJI, '💚'),
   // message auto-react: emoji list, 'p' = DM only, 'g' = group only, 'false' = off
-  AREACT: (process.env.AREACT || '💚').trim(),
+  AREACT: normalizeAreact(process.env.AREACT),
   // default channel for .chstatus (newsletter JID), optional
   CHANNEL_JID: (process.env.CHANNEL_JID || '').trim(),
   SEND_READ: process.env.SEND_READ,

@@ -1,7 +1,7 @@
 {
   "name": "CODEX MD",
   "description": "",
-  "keywords": ["noedjs"],
+  "keywords": ["nodejs"],
   "success_url": "/",
   "stack": "container",
   "env": {
@@ -33,7 +33,7 @@
     "STICKER_PACKNAME": {
       "description": "sticker pack info",
       "required": false,
-      "value": "❤️,LyFE"
+      "value": "❤️,CODEX MD"
     },
     "HEROKU_APP_NAME": {
       "description": "Heroku app name, same as above entered.",
@@ -109,7 +109,7 @@
       "value": "💚"
     },
     "AREACT": {
-      "description": "message auto react emoji list, p = DM only, g = group only, false to disable",
+      "description": "message auto react emoji list (comma or dot separated), p = DM only, g = group only, false to disable",
       "required": false,
       "value": "💚"
     },
