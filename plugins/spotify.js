@@ -3,7 +3,7 @@ const { bot, IsSpotify, isUrl, dowloadTrack, getSpotifyPlaylist, lang } = requir
 bot(
   {
     pattern: 'spotify ?(.*)',
-    fromMe: true,
+    fromMe: false,
     desc: lang.plugins.spotify.desc,
     type: 'download',
   },

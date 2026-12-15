@@ -3,7 +3,7 @@ const { bot, pinterestSearch, lang } = require('../lib')
 bot(
 	{
 		pattern: 'img ?(.*)',
-		fromMe: true,
+		fromMe: false,
 		desc: lang.plugins.img.desc,
 		type: 'search',
 	},

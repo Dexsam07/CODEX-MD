@@ -3,7 +3,7 @@ const { bot, textToStylist, fontType, stylishTextGen, lang } = require('../lib')
 bot(
   {
     pattern: 'fancy ?(.*)',
-    fromMe: true,
+    fromMe: false,
     desc: lang.plugins.fancy.desc,
     type: 'misc',
   },

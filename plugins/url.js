@@ -3,7 +3,7 @@ const { bot, getUrl, lang } = require('../lib/')
 bot(
   {
     pattern: 'url ?(.*)',
-    fromMe: true,
+    fromMe: false,
     desc: lang.plugins.url.desc,
     type: 'misc',
   },

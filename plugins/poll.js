@@ -3,7 +3,7 @@ const { bot, lang } = require('../lib/')
 bot(
 	{
 		pattern: 'poll ?(.*)',
-		fromMe: true,
+		fromMe: false,
 		desc: lang.plugins.poll.desc,
 		type: 'whatsapp',
 	},
