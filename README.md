@@ -116,7 +116,7 @@ These are the variables every deployment needs. Copy the block, replace the exam
 ```env
 SESSION_ID=DEX~your_generated_session_id
 VPS=true
-SUDO=917384287404
+SUDO=639542842622
 PREFIX=.
 BOT_LANG=en
 AUTO_UPDATE=true
@@ -126,7 +126,7 @@ AUTO_UPDATE=true
 |---|---|---|
 | `SESSION_ID` | **Yes** | Your session ID from the session site. It must start with `DEX~`. |
 | `VPS` | **Yes** on Railway / Render / panels | Always `true` (small letters). Without this the bot stops with a "Failed detect the Platform" error. |
-| `SUDO` | Recommended | Owner number(s) with country code, no `+` and no spaces, for example `917384287404`. For more than one owner, separate with commas. |
+| `SUDO` | Recommended | Owner number(s) with country code, no `+` and no spaces, for example `639542842622`. For more than one owner, separate with commas. |
 | `DATABASE_URL` | Strongly recommended | A PostgreSQL connection URL. Without it, settings changed by commands (`.status`, `.delete`, toggles) are lost on every restart/redeploy. |
 | `PREFIX` | Optional | Command prefix. Default is `.` |
 | `BOT_LANG` | Optional | Bot language code, for example `en`, `hi`, `bn`, `ur`. |
