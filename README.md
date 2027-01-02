@@ -1,10 +1,24 @@
-# CODEX MD
+<div align="center">
+
+# 👑 CODEX-MD
+
+<img src="image/menu.jpg" alt="CODEX-MD" width="300" />
+
+<br/>
+
+![Version](https://img.shields.io/badge/Version-6.1.7-00C853?style=for-the-badge)
+![Commands](https://img.shields.io/badge/Commands-187-1E88E5?style=for-the-badge)
+![Node](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![DEX SHYAM TECH](https://img.shields.io/badge/DEX%20SHYAM%20TECH-Official-FFD700?style=for-the-badge)
+
+</div>
 
 A feature-rich, multi-session WhatsApp bot with a plugin system, group moderation, media utilities, localized responses, and an optional HTTP API.
 
-> **Brand:** CODEX MD  
+> **Brand:** CODEX-MD · DEX SHYAM TECH
+> **Commands:** 187 commands in 87 plugin files  
 > **Session format:** configured non-empty session IDs must start with `DEX~`  
-> **Footer:** Made by dex with ❣
+> **Footer:** Made by Dex Shyam Chaudhari · DEX SHYAM TECH
 
 ## Features
 
@@ -279,4 +293,20 @@ Never publish `config.env`, a real `SESSION_ID`, API keys, cookies, or owner pho
 
 CODEX MD includes community libraries and ideas from the WhatsApp bot ecosystem, including WhatsAsena and Baileys. See `package.json` and the source headers for dependency details.
 
-**Made by dex with ❣**
+**Made by Dex Shyam Chaudhari · DEX SHYAM TECH**
+
+---
+
+## 📱 Community & Contact
+
+<p align="center">
+  <a href="https://whatsapp.com/channel/0029VbBgXTsKwqSKZKy38w2o"><img src="https://img.shields.io/badge/Join-WhatsApp%20Channel-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp Channel"/></a>
+  <a href="https://wa.me/639542842622"><img src="https://img.shields.io/badge/Contact-%2B63%20954%20284%202622-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Contact"/></a>
+</p>
+
+<div align="center"><b>© 2026 DEX SHYAM TECH</b> · Developed by <b>Dex Shyam Chaudhari</b></div>
+
+## Security notes (P0)
+
+- Remote plugin install/remove (`.plugin`, `.remove`) sirf bot owner (fromMe) kar sakta hai.
+- `Dockerfile` isi repo ka local code `COPY` karke deploy karta hai — build time par koi dusra repo clone nahi hota.
