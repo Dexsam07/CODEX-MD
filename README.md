@@ -305,3 +305,8 @@ CODEX MD includes community libraries and ideas from the WhatsApp bot ecosystem,
 </p>
 
 <div align="center"><b>© 2026 DEX SHYAM TECH</b> · Developed by <b>Dex Shyam Chaudhari</b></div>
+
+## Security notes (P0)
+
+- Remote plugin install/remove (`.plugin`, `.remove`) sirf bot owner (fromMe) kar sakta hai.
+- `Dockerfile` isi repo ka local code `COPY` karke deploy karta hai — build time par koi dusra repo clone nahi hota.

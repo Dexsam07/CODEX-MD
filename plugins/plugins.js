@@ -20,6 +20,10 @@ bot(
     type: 'plugin',
   },
   async (message, match) => {
+    // P0: remote plugin install/remove = remote code execution, sirf owner (fromMe).
+    if (!message.fromMe && !message.data?.key?.fromMe) {
+      return await message.send('🔒 Plugin install/remove sirf bot owner kar sakta hai.')
+    }
     match = match || message.reply_message.text
     if (!match) return await message.send(lang.plugins.plugin.usage)
     if (match == 'list') {
@@ -81,6 +85,10 @@ bot(
     type: 'plugin',
   },
   async (message, match) => {
+    // P0: remote plugin install/remove = remote code execution, sirf owner (fromMe).
+    if (!message.fromMe && !message.data?.key?.fromMe) {
+      return await message.send('🔒 Plugin install/remove sirf bot owner kar sakta hai.')
+    }
     if (!match) return await message.send(lang.plugins.remove.usage)
     if (match == 'all') {
       const plugins = await getPlugin(message.id)
